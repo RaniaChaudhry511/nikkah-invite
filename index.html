@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nikkah Invitation</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23d9a3a8'/%3E%3Ctext x='32' y='42' font-size='26' font-family='Georgia,serif' font-weight='bold' fill='%23fdf6ee' text-anchor='middle'%3EAU%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Parisienne&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blush: #d9a3a8;
+    --blush-deep: #b77a82;
+    --rose-dust: #f3dfe0;
+    --beige: #f1e4d3;
+    --beige-warm: #e4cdb0;
+    --cocoa: #5b4236;
+    --ivory: #fdf6ee;
+    box-sizing: border-box;
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background: var(--beige);
+    color: var(--cocoa);
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* Opening: arch photo and a tap-to-open button */
+  #cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+    background: linear-gradient(170deg, var(--rose-dust), var(--beige));
+    text-align: center;
+    transition: opacity .9s ease, visibility .9s ease;
+  }
+  #cover.hide { opacity: 0; visibility: hidden; }
+  .arch {
+    width: min(74vw, 280px);
+    aspect-ratio: 3 / 4;
+    border-radius: 999px 999px 18px 18px;
+    background: var(--ivory);
+    padding: 10px;
+    box-shadow: 0 18px 40px rgba(91,66,54,.18);
+  }
+  .arch img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 999px 999px 12px 12px;
+    display: block;
+  }
+  .cover-names {
+    font-family: 'Parisienne', cursive;
+    font-size: 3.2rem;
+    color: var(--blush-deep);
+    margin: 22px 0 0;
+    line-height: 1.1;
+  }
+  .cover-sub {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: .8rem;
+    letter-spacing: .3em;
+    color: var(--cocoa);
+    margin: 8px 0 28px;
+  }
+  .open-btn {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: .95rem;
+    letter-spacing: .14em;
+    padding: 14px 32px;
+    border-radius: 999px;
+    border: 1px solid var(--blush-deep);
+    background: var(--blush);
+    color: var(--ivory);
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(183,122,130,.35);
+  }
+
+  /* Invitation scroll */
+  #invite { display: none; background: var(--ivory); }
+  #invite.show { display: block; animation: unroll 1.1s ease both; }
+  @keyframes unroll {
+    from { opacity: 0; transform: translateY(-14px) scaleY(.96); transform-origin: top; }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #invite.show { animation: none; }
+    #cover { transition: none; }
+  }
+
+  .top {
+    background: var(--blush);
+    color: var(--ivory);
+    text-align: center;
+    padding: 70px 26px 60px;
+    border-radius: 0 0 50% 50% / 0 0 40px 40px;
+  }
+  .bismillah {
+    font-family: 'Parisienne', cursive;
+    font-size: 2rem;
+    margin: 0 0 14px;
+  }
+  .top .line {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: .8rem;
+    letter-spacing: .22em;
+    margin: 0 0 14px;
+  }
+  .top h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(1.9rem, 7vw, 2.6rem);
+    margin: 0;
+  }
+
+  section { padding: 56px 24px; text-align: center; }
+  .eyebrow {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: .78rem;
+    letter-spacing: .3em;
+    color: var(--blush-deep);
+    margin: 0 0 14px;
+  }
+  .names {
+    font-family: 'Parisienne', cursive;
+    font-size: clamp(3.2rem, 13vw, 5rem);
+    line-height: 1.05;
+    margin: 0;
+    color: var(--blush-deep);
+  }
+  .of {
+    font-style: italic;
+    font-size: 1.05rem;
+    margin: 4px 0;
+  }
+  .amp {
+    font-family: 'Parisienne', cursive;
+    font-size: 2.6rem;
+    color: var(--beige-warm);
+    margin: 6px 0;
+    line-height: 1;
+  }
+
+  .invite-text {
+    max-width: 440px;
+    margin: 0 auto;
+    font-size: 1.25rem;
+    line-height: 1.7;
+  }
+
+  /* Details as a list with thin dividers */
+  .details {
+    max-width: 420px;
+    margin: 0 auto;
+    border-top: 1px solid var(--beige-warm);
+  }
+  .detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 16px 4px;
+    border-bottom: 1px solid var(--beige-warm);
+    text-align: left;
+  }
+  .detail .k {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: .72rem;
+    letter-spacing: .2em;
+    color: var(--blush-deep);
+    text-transform: uppercase;
+  }
+  .detail .v { font-size: 1.2rem; text-align: right; }
+
+  .map-btn {
+    display: inline-block;
+    margin-top: 26px;
+    padding: 12px 28px;
+    border-radius: 999px;
+    border: 1px solid var(--blush-deep);
+    color: var(--blush-deep);
+    text-decoration: none;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: .9rem;
+    letter-spacing: .08em;
+  }
+
+  /* Countdown in a beige band */
+  .band { background: var(--beige); }
+  .countdown { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .unit {
+    min-width: 70px;
+    padding: 14px 8px;
+    background: var(--ivory);
+    border-radius: 14px;
+    box-shadow: 0 6px 14px rgba(91,66,54,.08);
+  }
+  .unit b {
+    display: block;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.9rem;
+    font-weight: 400;
+    color: var(--blush-deep);
+  }
+  .unit span { font-size: .68rem; letter-spacing: .18em; color: var(--cocoa); }
+
+  /* Contacts */
+  .contacts { max-width: 420px; margin: 0 auto; display: grid; gap: 12px; }
+  .contact {
+    background: var(--ivory);
+    border-radius: 14px;
+    padding: 16px;
+    border: 1px solid var(--beige-warm);
+  }
+  .contact h4 { margin: 0 0 2px; font-size: 1.2rem; font-weight: 600; }
+  .contact p { margin: 0 0 10px; font-size: 1rem; }
+  .contact .btns { display: flex; gap: 8px; }
+  .contact a {
+    flex: 1;
+    padding: 9px 0;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: .95rem;
+    font-weight: 600;
+    text-align: center;
+  }
+  .contact a.call { border: 1px solid var(--blush-deep); color: var(--blush-deep); }
+  .contact a.wa { background: #25D366; color: #fff; }
+
+  footer {
+    padding: 40px 16px 48px;
+    text-align: center;
+    background: var(--blush);
+    color: var(--ivory);
+    font-family: 'Parisienne', cursive;
+    font-size: 2.2rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- Background song: plays from 16s to 32s -->
+<audio id="bgm" src="music.mp3" preload="auto"></audio>
+
+<!-- Opening -->
+<div id="cover">
+  <div class="arch">
+    <img src="nikkah-namah.jpg" alt="Nikkah namah">
+  </div>
+  <p class="cover-names">Ayesha &amp; Umer</p>
+  <p class="cover-sub">NIKKAH CEREMONY</p>
+  <button class="open-btn" id="openBtn">Open Invitation</button>
+</div>
+
+<main id="invite">
+
+  <header class="top">
+    <p class="bismillah">Bismillah ir-Rahman ir-Rahim</p>
+    <p class="line">WITH THE BLESSINGS OF ALLAH ALMIGHTY</p>
+    <h2>Nikkah Ceremony</h2>
+  </header>
+
+  <section>
+    <p class="eyebrow">THE COUPLE</p>
+    <p class="names">Ayesha</p>
+    <p class="of" style="margin-top:12px">D/o [Father's Name]</p>
+    <div class="amp">&amp;</div>
+    <p class="names">Umer</p>
+    <p class="of" style="margin-top:12px">S/o [Father's Name]</p>
+  </section>
+
+  <section style="padding-top:0">
+    <p class="invite-text">Aap sab ko dil se khush-aamdeed. Is mubarak mauqe par tashreef laiye aur dua-on se nawazein.</p>
+  </section>
+
+  <section style="padding-top:0">
+    <p class="eyebrow">THE DETAILS</p>
+    <div class="details">
+      <div class="detail"><span class="k">Date</span><span class="v">[Day, DD Month 2026]</span></div>
+      <div class="detail"><span class="k">Time</span><span class="v">[Time]</span></div>
+      <div class="detail"><span class="k">Venue</span><span class="v">[Venue Name]</span></div>
+      <div class="detail"><span class="k">Address</span><span class="v">[Full Address]</span></div>
+    </div>
+    <a class="map-btn" href="https://maps.google.com/?q=[Venue+Address]" target="_blank" rel="noopener">View on Google Maps</a>
+  </section>
+
+  <section class="band">
+    <p class="eyebrow">THE DAY ARRIVES IN</p>
+    <div class="countdown">
+      <div class="unit"><b id="d">--</b><span>DAYS</span></div>
+      <div class="unit"><b id="h">--</b><span>HOURS</span></div>
+      <div class="unit"><b id="m">--</b><span>MINUTES</span></div>
+      <div class="unit"><b id="s">--</b><span>SECONDS</span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">FOR FURTHER INFORMATION</p>
+    <div class="contacts">
+      <div class="contact">
+        <h4>[Contact Name 1]</h4>
+        <p>[Phone Number]</p>
+        <div class="btns"><a class="call" href="tel:[PhoneNumber]">Call</a><a class="wa" href="https://wa.me/[PhoneNumber]" target="_blank" rel="noopener">WhatsApp</a></div>
+      </div>
+      <div class="contact">
+        <h4>[Contact Name 2]</h4>
+        <p>[Phone Number]</p>
+        <div class="btns"><a class="call" href="tel:[PhoneNumber]">Call</a><a class="wa" href="https://wa.me/[PhoneNumber]" target="_blank" rel="noopener">WhatsApp</a></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Invited by Ayesha &amp; Umer</footer>
+</main>
+
+<script>
+  var bgm = document.getElementById('bgm');
+  var START = 16;  // song start (seconds)
+  var END = 32;    // song stop (seconds)
+
+  // Stop the song at 32 seconds
+  bgm.addEventListener('timeupdate', function () {
+    if (bgm.currentTime >= END) {
+      bgm.pause();
+    }
+  });
+
+  document.getElementById('openBtn').addEventListener('click', function () {
+    // Start playing from 16 seconds when the invitation opens
+    bgm.currentTime = START;
+    bgm.play();
+
+    document.getElementById('cover').classList.add('hide');
+    document.getElementById('invite').classList.add('show');
+    setTimeout(function () { document.getElementById('cover').style.display = 'none'; }, 900);
+  });
+
+  // Countdown to the Nikkah (Pakistan Standard Time, UTC+5)
+  // Change the date below to your Nikkah date and time
+  var target = new Date('2026-12-31T20:00:00+05:00').getTime();
+  function tick() {
+    var diff = Math.max(0, target - Date.now());
+    document.getElementById('d').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+    document.getElementById('h').textContent = String(Math.floor(diff / 3600000) % 24).padStart(2, '0');
+    document.getElementById('m').textContent = String(Math.floor(diff / 60000) % 60).padStart(2, '0');
+    document.getElementById('s').textContent = String(Math.floor(diff / 1000) % 60).padStart(2, '0');
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
